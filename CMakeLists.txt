@@ -8,4 +8,28 @@ include_directories(include)
 
 file(GLOB_RECURSE SOURCES "src/*.cpp")
 
-add_executable(mygit-cli ${SOURCES})
+add_executable(mygit-cli ${SOURCES}
+        src/core/Commit.cpp
+        include/core/StagingEntry.hpp
+        src/core/StagingEntry.cpp
+        include/core/Branch.hpp
+        src/core/Branch.cpp
+        include/core/Conflict.hpp
+        src/core/Conflict.cpp
+        include/algorithms/Hasher.hpp
+        src/algorithms/Hasher.cpp
+        include/storage/RepositoryStorage.hpp
+        src/storage/RepositoryStorage.cpp
+        include/core/RefTable.hpp
+        src/core/RefTable.cpp
+        src/core/Config.cpp
+        include/core/Config.hpp
+        include/core/Repository.hpp
+        src/core/Repository.cpp
+        include/datastructures/BST.hpp
+        include/datastructures/BST.tpp
+        include/datastructures/AVLTree.hpp
+        include/datastructures/AVLTree.tpp
+        include/datastructures/MyPriorityQueue.hpp
+        include/datastructures/MyPriorityQueue.tpp
+)
