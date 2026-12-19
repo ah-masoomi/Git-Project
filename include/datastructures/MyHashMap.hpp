@@ -49,14 +49,4 @@ public:
     MyArrayList<V> values() const;
 };
 
-template <>
-inline std::size_t MyHashMap<std::string, std::string>::hashKey(const std::string& key) const {
-    std::size_t hash = 1469598103934665603ULL;
-    for (std::size_t i = 0; i < key.size(); ++i) {
-        hash ^= static_cast<unsigned char>(key[i]);
-        hash *= 1099511628211ULL;
-    }
-    return hash;
-}
-
 #include "datastructures/MyHashMap.tpp"

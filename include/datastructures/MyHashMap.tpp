@@ -1,4 +1,5 @@
 #pragma once
+#include <type_traits>
 
 template <typename K, typename V>
 MyHashMap<K, V>::MyHashMap() : buckets(nullptr), bucketCount(16), elementCount(0) {
@@ -189,4 +190,18 @@ MyArrayList<V> MyHashMap<K, V>::values() const {
         }
     }
     return result;
+}
+
+template <typename K, typename V>
+std::size_t MyHashMap<K, V>::hashKey(const K& key) const {
+    if constexpr (std::is_same_v<K, std::string>) {
+        std::size_t hash = 1469598103934665603ULL;
+        for (std::size_t i = 0; i < key.size(); ++i) {
+            hash ^= static_cast<unsigned char>(key[i]);
+            hash *= 1099511628211ULL;
+        }
+        return hash;
+    } else {
+        return static_cast<std::size_t>(key);
+    }
 }

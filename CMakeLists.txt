@@ -32,4 +32,8 @@ add_executable(mygit-cli ${SOURCES}
         include/datastructures/AVLTree.tpp
         include/datastructures/MyPriorityQueue.hpp
         include/datastructures/MyPriorityQueue.tpp
+        include/datastructures/BranchTree.hpp
+        src/datastructures/BranchTree.cpp
+        include/algorithms/LcaFinder.hpp
+        src/algorithms/LcaFinder.cpp
 )

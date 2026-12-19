@@ -8,7 +8,7 @@
 #include "core/StagingEntry.hpp"
 #include "datastructures/BST.hpp"
 #include "datastructures/AVLTree.hpp"
-#include "datastructures/MyHashMap.hpp"
+#include "datastructures/BranchTree.hpp"
 
 class Repository {
 public:
@@ -20,7 +20,7 @@ public:
     RefTable refTable;
     BST<Commit> commitIndex;
     AVLTree<StagingEntry> stagingArea;
-    MyHashMap<std::string, Branch> branches;
+    BranchTree branches;
     MergeState mergeState;
     bool mergeInProgress;
 

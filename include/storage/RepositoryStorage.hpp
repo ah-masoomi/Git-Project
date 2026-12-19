@@ -2,6 +2,7 @@
 #include <string>
 #include <filesystem>
 #include "datastructures/MyArrayList.hpp"
+#include "core/Repository.hpp"
 
 class RepositoryStorage {
 public:
@@ -30,4 +31,15 @@ public:
     static std::string joinPath(const std::string& a, const std::string& b);
     static std::string parentPath(const std::string& path);
     static std::string fileName(const std::string& path);
+
+    static Repository load(const std::string& rootPath);
+    static void save(const Repository& repo);
+    static void saveConfig(const Repository& repo);
+    static void saveHead(const Repository& repo);
+    static void saveRefs(const Repository& repo);
+    static void saveStaging(const Repository& repo);
+    static void saveMergeState(const Repository& repo);
+    static void saveBranchTree(const Repository& repo);
+    static void saveCommit(const Repository& repo, const Commit& commit);
+    static void writeCommitMetadata(const std::string& rootPath, const Commit& commit);
 };
