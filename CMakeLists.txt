@@ -36,4 +36,12 @@ add_executable(mygit-cli ${SOURCES}
         src/datastructures/BranchTree.cpp
         include/algorithms/LcaFinder.hpp
         src/algorithms/LcaFinder.cpp
+        include/service/RepositoryService.hpp
+        src/service/RepositoryService.cpp
+        include/service/WorkspaceService.hpp
+        src/service/WorkspaceService.cpp
+        include/service/CommitService.hpp
+        src/service/CommitService.cpp
+        include/view/ConsoleView.hpp
+        src/view/ConsoleView.cpp
 )

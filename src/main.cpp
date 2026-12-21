@@ -1,6 +1,10 @@
 #include <iostream>
+#include <string>
+#include "view/ConsoleView.hpp"
 
-int main() {
-    std::cout << "mygit scaffold compiled successfully\n";
+int main(int argc, char** argv) {
+    std::string workingDir = ".";
+    if (argc > 1) workingDir = argv[1];
+    ConsoleView::run(workingDir);
     return 0;
 }
