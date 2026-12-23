@@ -1,11 +1,14 @@
 #include "algorithms/LcaFinder.hpp"
 #include "core/VcsExceptions.hpp"
 #include "datastructures/MyHashMap.hpp"
+#include <iostream>
 
-std::string LcaFinder::findLca(const Repository& repo, const std::string& headA, const std::string& headB) {
-    MyHashMap<std::string, bool> visited;
+using namespace std;
 
-    std::string cur = headA;
+string LcaFinder::findLca(const Repository& repo, const string& headA, const string& headB) {
+    MyHashMap<string, bool> visited;
+
+    string cur = headA;
     while (!cur.empty()) {
         visited.put(cur, true);
         const Commit* c = repo.commitIndex.find(Commit(cur, "", "", "", 0, ""));

@@ -1,10 +1,12 @@
 #include "core/Commit.hpp"
 
+using namespace std;
+
 Commit::Commit()
     : hash(""), parentHash(""), authorName(""), authorEmail(""), timestamp(0), message("") {}
 
-Commit::Commit(const std::string& h, const std::string& parent, const std::string& name,
-               const std::string& email, std::int64_t ts, const std::string& msg)
+Commit::Commit(const string& h, const string& parent, const string& name,
+               const string& email, int64_t ts, const string& msg)
     : hash(h), parentHash(parent), authorName(name), authorEmail(email),
       timestamp(ts), message(msg) {}
 

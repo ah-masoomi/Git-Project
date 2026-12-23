@@ -1,15 +1,18 @@
 #pragma once
 #include <string>
+#include <iostream>
 #include "datastructures/MyArrayList.hpp"
+
+using namespace std;
 
 class MergeState {
 public:
-    std::string sourceBranch;
-    std::string targetBranch;
-    std::string baseCommitId;
-    std::string sourceHeadId;
-    std::string targetHeadId;
-    MyArrayList<std::string> conflictFiles;
+    string sourceBranch;
+    string targetBranch;
+    string baseCommitId;
+    string sourceHeadId;
+    string targetHeadId;
+    MyArrayList<string> conflictFiles;
 
     MergeState();
 };

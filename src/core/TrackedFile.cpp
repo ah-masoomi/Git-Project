@@ -1,8 +1,10 @@
 #include "core/TrackedFile.hpp"
 
+using namespace std;
+
 TrackedFile::TrackedFile() : path(""), hash(""), sourceCommitId("") {}
 
-TrackedFile::TrackedFile(const std::string& p, const std::string& h, const std::string& src)
+TrackedFile::TrackedFile(const string& p, const string& h, const string& src)
     : path(p), hash(h), sourceCommitId(src) {}
 
 bool TrackedFile::isPointer() const {

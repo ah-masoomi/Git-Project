@@ -7,21 +7,23 @@
 #include <ctime>
 #include <sstream>
 
+using namespace std;
+
 namespace {
 
-std::string formatTimestamp(std::int64_t ts) {
-    std::time_t t = static_cast<std::time_t>(ts);
-    std::tm* tmInfo = std::localtime(&t);
-    std::ostringstream oss;
-    oss << std::put_time(tmInfo, "%Y-%m-%d %H:%M");
+string formatTimestamp(int64_t ts) {
+    time_t t = static_cast<time_t>(ts);
+    tm* tmInfo = localtime(&t);
+    ostringstream oss;
+    oss << put_time(tmInfo, "%Y-%m-%d %H:%M");
     return oss.str();
 }
 
 struct SearchResult {
     int score;
-    std::int64_t timestamp;
-    std::string hash;
-    std::string message;
+    int64_t timestamp;
+    string hash;
+    string message;
 
     bool operator<(const SearchResult& other) const {
         if (score != other.score) return score < other.score;
@@ -29,9 +31,9 @@ struct SearchResult {
     }
 };
 
-std::string toLower(const std::string& s) {
-    std::string out = s;
-    for (std::size_t i = 0; i < out.size(); ++i) {
+string toLower(const string& s) {
+    string out = s;
+    for (size_t i = 0; i < out.size(); ++i) {
         if (out[i] >= 'A' && out[i] <= 'Z') out[i] = out[i] + ('a' - 'A');
     }
     return out;
@@ -41,54 +43,49 @@ std::string toLower(const std::string& s) {
 
 void HistoryService::log(const Repository& repo) {
     if (repo.commitIndex.isEmpty()) {
-        std::cout << "No commits yet\n";
+        cout << "No commits yet\n";
         return;
     }
 
     if (repo.detached) {
-        std::string cur = repo.headCommit;
+        string cur = repo.headCommit;
         while (!cur.empty()) {
             const Commit* c = repo.commitIndex.find(Commit(cur, "", "", "", 0, ""));
             if (!c) break;
-            std::cout << "commit " << c->hash << "\n";
-            std::cout << "Author: " << c->authorName << " <" << c->authorEmail << ">\n";
-            std::cout << "Date: " << formatTimestamp(c->timestamp) << "\n";
-            std::cout << "    " << c->message << "\n\n";
+            cout << "commit " << c->hash << "\n";
+            cout << "Author: " << c->authorName << " <" << c->authorEmail << ">\n";
+            cout << "Date: " << formatTimestamp(c->timestamp) << "\n";
+            cout << "    " << c->message << "\n\n";
             cur = c->parentHash;
         }
         return;
     }
 
-    std::string branchName = repo.headRef;
-    std::string curBranch = branchName;
-
+    string curBranch = repo.headRef;
     while (true) {
-        MyArrayList<std::string> commits = repo.branches.getBranchCommits(curBranch);
+        MyArrayList<string> commits = repo.branches.getBranchCommits(curBranch);
         for (int i = static_cast<int>(commits.size()) - 1; i >= 0; --i) {
-            const Commit* c = repo.commitIndex.find(Commit(commits.get(static_cast<std::size_t>(i)), "", "", "", 0, ""));
+            const Commit* c = repo.commitIndex.find(Commit(commits.get(static_cast<size_t>(i)), "", "", "", 0, ""));
             if (!c) continue;
-            std::cout << "commit " << c->hash << "\n";
-            std::cout << "Author: " << c->authorName << " <" << c->authorEmail << ">\n";
-            std::cout << "Date: " << formatTimestamp(c->timestamp) << "\n";
-            std::cout << "    " << c->message << "\n\n";
+            cout << "commit " << c->hash << "\n";
+            cout << "Author: " << c->authorName << " <" << c->authorEmail << ">\n";
+            cout << "Date: " << formatTimestamp(c->timestamp) << "\n";
+            cout << "    " << c->message << "\n\n";
         }
 
-        std::string forkId = repo.branches.getForkCommitId(curBranch);
-        std::string parentName = repo.branches.getParentName(curBranch);
+        string forkId = repo.branches.getForkCommitId(curBranch);
+        string parentName = repo.branches.getParentName(curBranch);
         if (forkId.empty() || parentName.empty()) break;
 
-        const Commit* forkCommit = repo.commitIndex.find(Commit(forkId, "", "", "", 0, ""));
-        if (!forkCommit) break;
-
-        std::string next = parentName;
+        string next = parentName;
         while (!next.empty()) {
             bool foundInThisBranch = false;
-            MyArrayList<std::string> parentCommits = repo.branches.getBranchCommits(next);
-            for (std::size_t i = 0; i < parentCommits.size(); ++i) {
+            MyArrayList<string> parentCommits = repo.branches.getBranchCommits(next);
+            for (size_t i = 0; i < parentCommits.size(); ++i) {
                 if (parentCommits.get(i) == forkId) { foundInThisBranch = true; break; }
             }
             if (foundInThisBranch) break;
-            std::string p = repo.branches.getParentName(next);
+            string p = repo.branches.getParentName(next);
             if (p.empty()) break;
             next = p;
         }
@@ -97,30 +94,28 @@ void HistoryService::log(const Repository& repo) {
     }
 }
 
-void HistoryService::show(const Repository& repo, const std::string& commitId) {
+void HistoryService::show(const Repository& repo, const string& commitId) {
     const Commit* c = repo.commitIndex.find(Commit(commitId, "", "", "", 0, ""));
     if (!c) throw CommitNotFoundException("Commit not found: " + commitId);
 
-    std::cout << "commit " << c->hash << "\n";
-    std::cout << "Author: " << c->authorName << " <" << c->authorEmail << ">\n";
-    std::cout << "Date: " << formatTimestamp(c->timestamp) << "\n";
-    std::cout << "Message: " << c->message << "\n\n";
+    cout << "commit " << c->hash << "\n";
+    cout << "Author: " << c->authorName << " <" << c->authorEmail << ">\n";
+    cout << "Date: " << formatTimestamp(c->timestamp) << "\n";
+    cout << "Message: " << c->message << "\n\n";
 
     const Commit* parent = c->parentHash.empty() ? nullptr : repo.commitIndex.find(Commit(c->parentHash, "", "", "", 0, ""));
 
-    MyArrayList<std::string> changed;
-    for (std::size_t i = 0; i < c->files.size(); ++i) {
+    MyArrayList<string> changed;
+    for (size_t i = 0; i < c->files.size(); ++i) {
         const TrackedFile& tf = c->files.get(i);
-        if (tf.sourceCommitId.empty()) {
-            changed.add(tf.path);
-        }
+        if (tf.sourceCommitId.empty()) changed.add(tf.path);
     }
 
     if (parent) {
-        for (std::size_t i = 0; i < parent->files.size(); ++i) {
+        for (size_t i = 0; i < parent->files.size(); ++i) {
             const TrackedFile& pf = parent->files.get(i);
             bool stillThere = false;
-            for (std::size_t j = 0; j < c->files.size(); ++j) {
+            for (size_t j = 0; j < c->files.size(); ++j) {
                 if (c->files.get(j).path == pf.path) { stillThere = true; break; }
             }
             if (!stillThere) changed.add(pf.path);
@@ -128,24 +123,24 @@ void HistoryService::show(const Repository& repo, const std::string& commitId) {
     }
 
     if (!changed.isEmpty()) {
-        std::cout << "Changed files:\n";
-        for (std::size_t i = 0; i < changed.size(); ++i) {
-            std::cout << "  " << changed.get(i) << "\n";
+        cout << "Changed files:\n";
+        for (size_t i = 0; i < changed.size(); ++i) {
+            cout << "  " << changed.get(i) << "\n";
         }
     }
 }
 
-void HistoryService::search(const Repository& repo, const std::string& keyword) {
+void HistoryService::search(const Repository& repo, const string& keyword) {
     MyArrayList<Commit> all = repo.commitIndex.inorder();
-    std::string kw = toLower(keyword);
+    string kw = toLower(keyword);
     MyPriorityQueue<SearchResult> pq;
 
-    for (std::size_t i = 0; i < all.size(); ++i) {
+    for (size_t i = 0; i < all.size(); ++i) {
         const Commit& c = all.get(i);
-        std::string msg = toLower(c.message);
+        string msg = toLower(c.message);
         int count = 0;
-        std::size_t pos = 0;
-        while ((pos = msg.find(kw, pos)) != std::string::npos) {
+        size_t pos = 0;
+        while ((pos = msg.find(kw, pos)) != string::npos) {
             ++count;
             pos += kw.size();
         }
@@ -160,12 +155,12 @@ void HistoryService::search(const Repository& repo, const std::string& keyword) 
     }
 
     if (pq.isEmpty()) {
-        std::cout << "No matches found\n";
+        cout << "No matches found\n";
         return;
     }
 
     while (!pq.isEmpty()) {
         SearchResult r = pq.pop();
-        std::cout << r.hash << " (" << r.score << " matches): " << r.message << "\n";
+        cout << r.hash << " (" << r.score << " matches): " << r.message << "\n";
     }
 }

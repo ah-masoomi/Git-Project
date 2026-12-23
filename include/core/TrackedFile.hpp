@@ -1,14 +1,17 @@
 #pragma once
 #include <string>
+#include <iostream>
+
+using namespace std;
 
 class TrackedFile {
 public:
-    std::string path;
-    std::string hash;
-    std::string sourceCommitId;
+    string path;
+    string hash;
+    string sourceCommitId;
 
     TrackedFile();
-    TrackedFile(const std::string& p, const std::string& h, const std::string& src);
+    TrackedFile(const string& p, const string& h, const string& src);
     bool isPointer() const;
     bool operator<(const TrackedFile& other) const;
     bool operator==(const TrackedFile& other) const;

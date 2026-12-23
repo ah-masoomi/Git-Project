@@ -1,8 +1,10 @@
 #include "core/StagingEntry.hpp"
 
+using namespace std;
+
 StagingEntry::StagingEntry() : path(""), type(ChangeType::ADDED), hash("") {}
 
-StagingEntry::StagingEntry(const std::string& p, ChangeType t, const std::string& h)
+StagingEntry::StagingEntry(const string& p, ChangeType t, const string& h)
     : path(p), type(t), hash(h) {}
 
 bool StagingEntry::operator<(const StagingEntry& other) const {

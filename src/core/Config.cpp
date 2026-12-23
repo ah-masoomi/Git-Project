@@ -1,5 +1,7 @@
 #include "core/Config.hpp"
 
+using namespace std;
+
 Config::Config() : userName(""), userEmail(""), remotePath("") {}
 
 bool Config::isRegistered() const {

@@ -1,8 +1,11 @@
 #pragma once
 #include <string>
+#include <iostream>
 #include "core/Repository.hpp"
+
+using namespace std;
 
 class LcaFinder {
 public:
-    static std::string findLca(const Repository& repo, const std::string& headA, const std::string& headB);
+    static string findLca(const Repository& repo, const string& headA, const string& headB);
 };

@@ -1,5 +1,8 @@
 #pragma once
 #include <string>
+#include <iostream>
+
+using namespace std;
 
 enum class ChangeType {
     ADDED,
@@ -9,12 +12,12 @@ enum class ChangeType {
 
 class StagingEntry {
 public:
-    std::string path;
+    string path;
     ChangeType type;
-    std::string hash;
+    string hash;
 
     StagingEntry();
-    StagingEntry(const std::string& p, ChangeType t, const std::string& h);
+    StagingEntry(const string& p, ChangeType t, const string& h);
     bool operator<(const StagingEntry& other) const;
     bool operator==(const StagingEntry& other) const;
 };

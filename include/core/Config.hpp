@@ -1,11 +1,14 @@
 #pragma once
 #include <string>
+#include <iostream>
+
+using namespace std;
 
 class Config {
 public:
-    std::string userName;
-    std::string userEmail;
-    std::string remotePath;
+    string userName;
+    string userEmail;
+    string remotePath;
 
     Config();
     bool isRegistered() const;

@@ -1,15 +1,18 @@
 #pragma once
 #include <string>
 #include <cstddef>
+#include <iostream>
 #include "datastructures/MyLinkedList.hpp"
+
+using namespace std;
 
 class Branch {
 public:
-    std::string name;
-    std::string parentBranch;
-    std::string forkCommitId;
-    MyLinkedList<std::string> commitIds;
+    string name;
+    string parentBranch;
+    string forkCommitId;
+    MyLinkedList<string> commitIds;
 
     Branch();
-    Branch(const std::string& n, const std::string& parent, const std::string& forkId);
+    Branch(const string& n, const string& parent, const string& forkId);
 };

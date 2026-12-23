@@ -1,142 +1,160 @@
 #pragma once
+#include <string>
+#include <iostream>
 #include "core/VcsException.hpp"
+
+using namespace std;
 
 class RepositoryNotInitializedException : public VcsException {
 public:
-    explicit RepositoryNotInitializedException(const std::string& msg = "Repository not initialized")
+    explicit RepositoryNotInitializedException(const string& msg = "Repository not initialized")
         : VcsException(msg) {}
-    std::string getName() const override { return "RepositoryNotInitializedException"; }
+    string getName() const override { return "RepositoryNotInitializedException"; }
 };
 
 class RepositoryAlreadyExistsException : public VcsException {
 public:
-    explicit RepositoryAlreadyExistsException(const std::string& msg = "Repository already exists")
+    explicit RepositoryAlreadyExistsException(const string& msg = "Repository already exists")
         : VcsException(msg) {}
-    std::string getName() const override { return "RepositoryAlreadyExistsException"; }
+    string getName() const override { return "RepositoryAlreadyExistsException"; }
+};
+
+class AlreadyInitializedException : public VcsException {
+public:
+    explicit AlreadyInitializedException(const string& msg = "Already initialized")
+        : VcsException(msg) {}
+    string getName() const override { return "AlreadyInitializedException"; }
 };
 
 class AuthorNotRegisteredException : public VcsException {
 public:
-    explicit AuthorNotRegisteredException(const std::string& msg = "Author not registered")
+    explicit AuthorNotRegisteredException(const string& msg = "Author not registered")
         : VcsException(msg) {}
-    std::string getName() const override { return "AuthorNotRegisteredException"; }
+    string getName() const override { return "AuthorNotRegisteredException"; }
 };
 
 class NoCommitsException : public VcsException {
 public:
-    explicit NoCommitsException(const std::string& msg = "No commits yet")
+    explicit NoCommitsException(const string& msg = "No commits yet")
         : VcsException(msg) {}
-    std::string getName() const override { return "NoCommitsException"; }
+    string getName() const override { return "NoCommitsException"; }
 };
 
 class PathNotFoundException : public VcsException {
 public:
-    explicit PathNotFoundException(const std::string& msg = "Path not found")
+    explicit PathNotFoundException(const string& msg = "Path not found")
         : VcsException(msg) {}
-    std::string getName() const override { return "PathNotFoundException"; }
+    string getName() const override { return "PathNotFoundException"; }
 };
 
 class StagingEmptyException : public VcsException {
 public:
-    explicit StagingEmptyException(const std::string& msg = "Nothing to commit")
+    explicit StagingEmptyException(const string& msg = "Nothing to commit")
         : VcsException(msg) {}
-    std::string getName() const override { return "StagingEmptyException"; }
+    string getName() const override { return "StagingEmptyException"; }
 };
 
 class DetachedHeadException : public VcsException {
 public:
-    explicit DetachedHeadException(const std::string& msg = "Operation not allowed in detached HEAD")
+    explicit DetachedHeadException(const string& msg = "Operation not allowed in detached HEAD")
         : VcsException(msg) {}
-    std::string getName() const override { return "DetachedHeadException"; }
+    string getName() const override { return "DetachedHeadException"; }
 };
 
 class InvalidBranchNameException : public VcsException {
 public:
-    explicit InvalidBranchNameException(const std::string& msg = "Invalid branch name")
+    explicit InvalidBranchNameException(const string& msg = "Invalid branch name")
         : VcsException(msg) {}
-    std::string getName() const override { return "InvalidBranchNameException"; }
+    string getName() const override { return "InvalidBranchNameException"; }
 };
 
 class BranchNotFoundException : public VcsException {
 public:
-    explicit BranchNotFoundException(const std::string& msg = "Branch not found")
+    explicit BranchNotFoundException(const string& msg = "Branch not found")
         : VcsException(msg) {}
-    std::string getName() const override { return "BranchNotFoundException"; }
+    string getName() const override { return "BranchNotFoundException"; }
 };
 
 class BranchAlreadyExistsException : public VcsException {
 public:
-    explicit BranchAlreadyExistsException(const std::string& msg = "Branch already exists")
+    explicit BranchAlreadyExistsException(const string& msg = "Branch already exists")
         : VcsException(msg) {}
-    std::string getName() const override { return "BranchAlreadyExistsException"; }
+    string getName() const override { return "BranchAlreadyExistsException"; }
 };
 
 class CommitNotFoundException : public VcsException {
 public:
-    explicit CommitNotFoundException(const std::string& msg = "Commit not found")
+    explicit CommitNotFoundException(const string& msg = "Commit not found")
         : VcsException(msg) {}
-    std::string getName() const override { return "CommitNotFoundException"; }
+    string getName() const override { return "CommitNotFoundException"; }
 };
 
 class WorkingTreeNotCleanException : public VcsException {
 public:
-    explicit WorkingTreeNotCleanException(const std::string& msg = "Working tree not clean")
+    explicit WorkingTreeNotCleanException(const string& msg = "Working tree not clean")
         : VcsException(msg) {}
-    std::string getName() const override { return "WorkingTreeNotCleanException"; }
+    string getName() const override { return "WorkingTreeNotCleanException"; }
 };
 
 class MergeInProgressException : public VcsException {
 public:
-    explicit MergeInProgressException(const std::string& msg = "Merge in progress")
+    explicit MergeInProgressException(const string& msg = "Merge in progress")
         : VcsException(msg) {}
-    std::string getName() const override { return "MergeInProgressException"; }
+    string getName() const override { return "MergeInProgressException"; }
 };
 
 class NoMergeInProgressException : public VcsException {
 public:
-    explicit NoMergeInProgressException(const std::string& msg = "No merge in progress")
+    explicit NoMergeInProgressException(const string& msg = "No merge in progress")
         : VcsException(msg) {}
-    std::string getName() const override { return "NoMergeInProgressException"; }
+    string getName() const override { return "NoMergeInProgressException"; }
 };
 
 class ConflictNotResolvableException : public VcsException {
 public:
-    explicit ConflictNotResolvableException(const std::string& msg = "Conflict not resolvable")
+    explicit ConflictNotResolvableException(const string& msg = "Conflict not resolvable")
         : VcsException(msg) {}
-    std::string getName() const override { return "ConflictNotResolvableException"; }
+    string getName() const override { return "ConflictNotResolvableException"; }
 };
 
 class RemoteNotConfiguredException : public VcsException {
 public:
-    explicit RemoteNotConfiguredException(const std::string& msg = "Remote not configured")
+    explicit RemoteNotConfiguredException(const string& msg = "Remote not configured")
         : VcsException(msg) {}
-    std::string getName() const override { return "RemoteNotConfiguredException"; }
+    string getName() const override { return "RemoteNotConfiguredException"; }
+};
+
+class InvalidRemotePathException : public VcsException {
+public:
+    explicit InvalidRemotePathException(const string& msg = "Invalid remote path")
+        : VcsException(msg) {}
+    string getName() const override { return "InvalidRemotePathException"; }
 };
 
 class PushRejectedException : public VcsException {
 public:
-    explicit PushRejectedException(const std::string& msg = "Push rejected")
+    explicit PushRejectedException(const string& msg = "Push rejected")
         : VcsException(msg) {}
-    std::string getName() const override { return "PushRejectedException"; }
+    string getName() const override { return "PushRejectedException"; }
 };
 
 class PullRejectedException : public VcsException {
 public:
-    explicit PullRejectedException(const std::string& msg = "Pull rejected")
+    explicit PullRejectedException(const string& msg = "Pull rejected")
         : VcsException(msg) {}
-    std::string getName() const override { return "PullRejectedException"; }
+    string getName() const override { return "PullRejectedException"; }
 };
 
 class FileIOException : public VcsException {
 public:
-    explicit FileIOException(const std::string& msg = "File I/O error")
+    explicit FileIOException(const string& msg = "File I/O error")
         : VcsException(msg) {}
-    std::string getName() const override { return "FileIOException"; }
+    string getName() const override { return "FileIOException"; }
 };
 
 class InvalidArgumentException : public VcsException {
 public:
-    explicit InvalidArgumentException(const std::string& msg = "Invalid argument")
+    explicit InvalidArgumentException(const string& msg = "Invalid argument")
         : VcsException(msg) {}
-    std::string getName() const override { return "InvalidArgumentException"; }
-};
+    string getName() const override { return "InvalidArgumentException"; }
+};  

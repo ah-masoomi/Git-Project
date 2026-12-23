@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <iostream>
 #include "core/Commit.hpp"
 #include "core/Config.hpp"
 #include "core/RefTable.hpp"
@@ -10,11 +11,13 @@
 #include "datastructures/AVLTree.hpp"
 #include "datastructures/BranchTree.hpp"
 
+using namespace std;
+
 class Repository {
 public:
-    std::string workingDir;
-    std::string headRef;
-    std::string headCommit;
+    string workingDir;
+    string headRef;
+    string headCommit;
     bool detached;
     Config config;
     RefTable refTable;
@@ -25,5 +28,5 @@ public:
     bool mergeInProgress;
 
     Repository();
-    Repository(const std::string& dir);
+    Repository(const string& dir);
 };

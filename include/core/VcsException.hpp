@@ -1,12 +1,15 @@
 #pragma once
 #include <string>
+#include <iostream>
+
+using namespace std;
 
 class VcsException {
 protected:
-    std::string message;
+    string message;
 public:
-    explicit VcsException(const std::string& msg);
+    explicit VcsException(const string& msg);
     virtual ~VcsException();
-    virtual std::string getMessage() const;
-    virtual std::string getName() const;
+    virtual string getMessage() const;
+    virtual string getName() const;
 };

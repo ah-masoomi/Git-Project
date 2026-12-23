@@ -1,5 +1,8 @@
 #include "datastructures/BranchTree.hpp"
 #include "core/VcsExceptions.hpp"
+#include <iostream>
+
+using namespace std;
 
 BranchTree::TreeNode::TreeNode(const Branch& b, TreeNode* p)
     : branch(b), parent(p) {}
@@ -12,7 +15,7 @@ BranchTree::~BranchTree() {
 
 void BranchTree::destroy(TreeNode* node) {
     if (!node) return;
-    for (std::size_t i = 0; i < node->children.size(); ++i) {
+    for (size_t i = 0; i < node->children.size(); ++i) {
         destroy(node->children.get(i));
     }
     delete node;
@@ -21,38 +24,38 @@ void BranchTree::destroy(TreeNode* node) {
 void BranchTree::collectAll(TreeNode* node, MyArrayList<Branch>& out) const {
     if (!node) return;
     out.add(node->branch);
-    for (std::size_t i = 0; i < node->children.size(); ++i) {
+    for (size_t i = 0; i < node->children.size(); ++i) {
         collectAll(node->children.get(i), out);
     }
 }
 
-void BranchTree::initialize(const std::string& rootBranchName) {
+void BranchTree::initialize(const string& rootBranchName) {
     clear();
     Branch b(rootBranchName, "", "");
     root = new TreeNode(b, nullptr);
     nodeMap.put(rootBranchName, root);
 }
 
-bool BranchTree::hasBranch(const std::string& name) const {
+bool BranchTree::hasBranch(const string& name) const {
     return nodeMap.containsKey(name);
 }
 
-BranchTree::TreeNode* BranchTree::getNode(const std::string& name) const {
+BranchTree::TreeNode* BranchTree::getNode(const string& name) const {
     if (!nodeMap.containsKey(name)) return nullptr;
     return nodeMap.get(name);
 }
 
-Branch* BranchTree::getBranch(const std::string& name) {
+Branch* BranchTree::getBranch(const string& name) {
     TreeNode* node = getNode(name);
     return node ? &node->branch : nullptr;
 }
 
-const Branch* BranchTree::getBranch(const std::string& name) const {
+const Branch* BranchTree::getBranch(const string& name) const {
     TreeNode* node = getNode(name);
     return node ? &node->branch : nullptr;
 }
 
-void BranchTree::addBranch(const std::string& name, const std::string& parentName, const std::string& forkCommitId) {
+void BranchTree::addBranch(const string& name, const string& parentName, const string& forkCommitId) {
     if (hasBranch(name)) throw BranchAlreadyExistsException();
     TreeNode* parentNode = getNode(parentName);
     if (!parentNode) throw BranchNotFoundException("Parent branch not found: " + parentName);
@@ -62,13 +65,13 @@ void BranchTree::addBranch(const std::string& name, const std::string& parentNam
     nodeMap.put(name, node);
 }
 
-void BranchTree::addCommitToBranch(const std::string& branchName, const std::string& commitId) {
+void BranchTree::addCommitToBranch(const string& branchName, const string& commitId) {
     TreeNode* node = getNode(branchName);
     if (!node) throw BranchNotFoundException();
     node->branch.commitIds.addLast(commitId);
 }
 
-void BranchTree::setBranchHead(const std::string& branchName, const std::string& commitId) {
+void BranchTree::setBranchHead(const string& branchName, const string& commitId) {
     TreeNode* node = getNode(branchName);
     if (!node) throw BranchNotFoundException();
     if (node->branch.commitIds.isEmpty()) {
@@ -78,46 +81,46 @@ void BranchTree::setBranchHead(const std::string& branchName, const std::string&
     }
 }
 
-std::string BranchTree::getBranchHead(const std::string& branchName) const {
+string BranchTree::getBranchHead(const string& branchName) const {
     TreeNode* node = getNode(branchName);
     if (!node) throw BranchNotFoundException();
     if (node->branch.commitIds.isEmpty()) return "";
     return node->branch.commitIds.getLast();
 }
 
-MyArrayList<std::string> BranchTree::getAllBranchNames() const {
-    MyArrayList<std::string> result;
+MyArrayList<string> BranchTree::getAllBranchNames() const {
+    MyArrayList<string> result;
     MyArrayList<Branch> all;
     collectAll(root, all);
-    for (std::size_t i = 0; i < all.size(); ++i) {
+    for (size_t i = 0; i < all.size(); ++i) {
         result.add(all.get(i).name);
     }
     return result;
 }
 
-MyArrayList<std::string> BranchTree::getChildrenNames(const std::string& branchName) const {
-    MyArrayList<std::string> result;
+MyArrayList<string> BranchTree::getChildrenNames(const string& branchName) const {
+    MyArrayList<string> result;
     TreeNode* node = getNode(branchName);
     if (!node) throw BranchNotFoundException();
-    for (std::size_t i = 0; i < node->children.size(); ++i) {
+    for (size_t i = 0; i < node->children.size(); ++i) {
         result.add(node->children.get(i)->branch.name);
     }
     return result;
 }
 
-std::string BranchTree::getParentName(const std::string& branchName) const {
+string BranchTree::getParentName(const string& branchName) const {
     TreeNode* node = getNode(branchName);
     if (!node) throw BranchNotFoundException();
     return node->branch.parentBranch;
 }
 
-std::string BranchTree::getForkCommitId(const std::string& branchName) const {
+string BranchTree::getForkCommitId(const string& branchName) const {
     TreeNode* node = getNode(branchName);
     if (!node) throw BranchNotFoundException();
     return node->branch.forkCommitId;
 }
 
-MyArrayList<std::string> BranchTree::getBranchCommits(const std::string& branchName) const {
+MyArrayList<string> BranchTree::getBranchCommits(const string& branchName) const {
     TreeNode* node = getNode(branchName);
     if (!node) throw BranchNotFoundException();
     return node->branch.commitIds.toArrayList();

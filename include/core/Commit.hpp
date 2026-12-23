@@ -1,22 +1,25 @@
 #pragma once
 #include <string>
 #include <cstdint>
+#include <iostream>
 #include "core/TrackedFile.hpp"
 #include "datastructures/MyArrayList.hpp"
 
+using namespace std;
+
 class Commit {
 public:
-    std::string hash;
-    std::string parentHash;
-    std::string authorName;
-    std::string authorEmail;
-    std::int64_t timestamp;
-    std::string message;
+    string hash;
+    string parentHash;
+    string authorName;
+    string authorEmail;
+    int64_t timestamp;
+    string message;
     MyArrayList<TrackedFile> files;
 
     Commit();
-    Commit(const std::string& h, const std::string& parent, const std::string& name,
-           const std::string& email, std::int64_t ts, const std::string& msg);
+    Commit(const string& h, const string& parent, const string& name,
+           const string& email, int64_t ts, const string& msg);
     bool operator<(const Commit& other) const;
     bool operator==(const Commit& other) const;
 };

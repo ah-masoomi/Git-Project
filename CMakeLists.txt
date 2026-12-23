@@ -48,4 +48,8 @@ add_executable(mygit-cli ${SOURCES}
         src/service/HistoryService.cpp
         include/service/BranchService.hpp
         src/service/BranchService.cpp
+        include/service/MergeService.hpp
+        src/service/MergeService.cpp
+        include/service/RemoteService.hpp
+        src/service/RemoteService.cpp
 )

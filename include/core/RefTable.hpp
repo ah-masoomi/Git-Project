@@ -1,17 +1,20 @@
 #pragma once
 #include <string>
+#include <iostream>
 #include "datastructures/MyHashMap.hpp"
 #include "core/VcsException.hpp"
 
+using namespace std;
+
 class RefTable {
 private:
-    MyHashMap<std::string, std::string> refs;
+    MyHashMap<string, string> refs;
 
 public:
     RefTable();
-    void setRef(const std::string& branchName, const std::string& commitId);
-    std::string getRef(const std::string& branchName) const;
-    bool hasRef(const std::string& branchName) const;
-    void removeRef(const std::string& branchName);
-    MyArrayList<std::string> getBranchNames() const;
+    void setRef(const string& branchName, const string& commitId);
+    string getRef(const string& branchName) const;
+    bool hasRef(const string& branchName) const;
+    void removeRef(const string& branchName);
+    MyArrayList<string> getBranchNames() const;
 };
