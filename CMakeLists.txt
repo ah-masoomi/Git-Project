@@ -44,4 +44,8 @@ add_executable(mygit-cli ${SOURCES}
         src/service/CommitService.cpp
         include/view/ConsoleView.hpp
         src/view/ConsoleView.cpp
+        include/service/HistoryService.hpp
+        src/service/HistoryService.cpp
+        include/service/BranchService.hpp
+        src/service/BranchService.cpp
 )
